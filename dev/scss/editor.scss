@@ -1,0 +1,41 @@
+/*
+  Editor and Gutenberg Block Styles
+*/
+
+@import "fonts";
+@import "variables";
+
+/* Bootstrap components */
+@import "../../node_modules/bootstrap/scss/functions";
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/mixins";
+@import "../../node_modules/bootstrap/scss/utilities";
+@import "../../node_modules/bootstrap/scss/card";
+@import "../../node_modules/bootstrap/scss/grid";
+@import "../../node_modules/bootstrap/scss/helpers";
+@import "../../node_modules/bootstrap/scss/utilities/api";
+
+/* vendors */
+
+
+/* components */
+@import "main";
+
+
+@import "wordpress";
+
+.wp-block{
+  max-width: none;
+}
+
+.text-center{
+  text-align: center;
+}
+.text-right,
+.text-end{
+  text-align: right;
+}
+.text-left,
+.text-start{
+  text-align: left;
+}
