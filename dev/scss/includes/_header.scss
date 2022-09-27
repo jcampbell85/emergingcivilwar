@@ -1,0 +1,162 @@
+#header{
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  background-color: transparent;
+}
+
+.header-logo{
+  img{
+    width: 200px;
+  }
+}
+
+#header-nav{
+  .offcanvas-header{
+    padding: 0;
+    justify-content: flex-end;
+    background-color: transparent;
+  }
+  .btn-close-nav{
+    background-color: $color-alt-1;
+    border: none;
+
+    .icon-close-nav{
+      height: 40px;
+      width: 40px;
+      fill: #fff;
+    }
+  }
+
+  .nav-item{
+    .nav-link{
+      text-align: center;
+      white-space: nowrap;
+      font-family: $font-family-alt;
+      font-weight: $font-weight-bold;
+      color: $color-alt-3;
+      border: 2px solid transparent;
+    }
+
+    &.active .nav-link,
+    .nav-link:hover,
+    .nav-link:focus{
+      text-decoration: none;
+      color: $color-alt-3;
+      border: 2px solid $color-alt-3;
+    }
+  }
+
+  .dropdown-menu{
+    box-shadow: $box-shadow-light;
+    border-radius: 0;
+    border: none;
+    background-color: $color-main;
+    color: #fff;
+
+    .dropdown-item{
+      color: #fff;
+      font-family: $font-family-alt;
+      font-weight: $font-weight-bold;
+    }
+
+    .nav-item.active,
+    .dropdown-item.active,
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .dropdown-item:active{
+      background-color: transparent;
+      text-decoration: underline;
+      color: #fff;
+    }
+  }
+}
+
+.search-opener_mobile{
+  border: none;
+  background-color: transparent;
+}
+.icon-search-opener_mobile{
+  height: 34px;
+  width: 34px;
+  fill: $color-alt-3;
+}
+
+.masthead-icon{
+  font-size: $font-size-extra-small;
+  color: $color-alt-3;
+
+  svg{
+    height: 22px;
+    width: 22px;
+    fill: $color-alt-3;
+  }
+}
+
+.navbar-toggler{
+  border: none;
+
+  &:focus{
+    box-shadow: none;
+  }
+}
+
+
+
+@include media-breakpoint-up(xl){
+  #header-nav{
+    .offcanvas-body{
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+}
+
+@include media-breakpoint-down(xl){
+  #header-nav{
+    &.offcanvas{
+      background-color: transparent;
+      border: none;
+    }   
+    .offcanvas-body{
+      background-color: $color-main;
+    }
+
+    .nav-item{
+      .nav-link{
+        text-align: left;
+        display: inline-block;
+        color: #fff;
+        padding: 5px 10px;
+      }
+      &.active .nav-link,
+      .nav-link:hover,
+      .nav-link:focus {
+        text-decoration: none;
+        color: #fff;
+        border-color: transparent;
+      }
+    }
+
+    .dropdown-menu{
+      box-shadow: none;
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: 20px;
+
+      .dropdown-item{
+        font-weight: $font-weight-normal;
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(sm){
+  .header-logo{
+    img{
+      width: auto;
+    }
+  }
+}

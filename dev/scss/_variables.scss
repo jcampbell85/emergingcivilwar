@@ -1,15 +1,13 @@
-$font-family: "futura-pt", "Trebuchet MS", "Arial", sans-serif;
+$font-family: "Lato", "Arial", sans-serif;
+$font-family-alt: "League Spartan", "Arial", sans-serif;
 
-$font-weight-light: 300;
 $font-weight-normal: 400;
-$font-weight-medium: 500;
 $font-weight-bold: 700;
 
-$color-main: #A28C0B;
-$color-alt-1: #223D62;
-$color-alt-2: #f2f2f2;
-$color-alt-3: #9D9D9D;
-$color-alt-4: #707070;
+$color-main: #0E4353;
+$color-alt-1: #8F2120;
+$color-alt-2: #378E97;
+$color-alt-3: #050505;
 
 $font-size-extra-small: 0.8rem; /* 16px */
 $font-size-small: 0.9rem; /* 18px */
@@ -21,6 +19,20 @@ $font-size-huge: 3.2rem; /* 60px */
 
 $transition-normal: all .2s ease;
 $text-shadow: 0px 3px 6px rgba(0, 0, 0, 1);
-$box-shadow: 0px 5px 10px rgba(0,0,0,.25);
+$box-shadow-light: 0px 3px 6px rgba(37, 37, 37, .16);
+$box-shadow-light-hover: 0px 5px 15px rgba(37, 37, 37, .75);
+$box-shadow-dark: 0px 3px 6px rgba(0, 0, 0, .75);
+$box-shadow-darker: 0px 5px 16px rgba(0, 0, 0, .75);
 
 $enable-negative-margins: true;
+
+%gradient-white-black{
+  background: rgba(255, 255, 255, 0.85);
+  background: -moz-linear-gradient(top, rgba(255, 255, 255, 0.85) 0%, rgba(247, 243, 239, 0) 72%, rgba(5, 5, 5, 0.5) 100%);
+  background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(255, 255, 255, 0.85)), color-stop(72%, rgba(247, 243, 239, 0)), color-stop(100%, rgba(5, 5, 5, 0.5)));
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.85) 0%, rgba(247, 243, 239, 0) 72%, rgba(5, 5, 5, 0.5) 100%);
+  background: -o-linear-gradient(top, rgba(255, 255, 255, 0.85) 0%, rgba(247, 243, 239, 0) 72%, rgba(5, 5, 5, 0.5) 100%);
+  background: -ms-linear-gradient(top, rgba(255, 255, 255, 0.85) 0%, rgba(247, 243, 239, 0) 72%, rgba(5, 5, 5, 0.5) 100%);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(247, 243, 239, 0) 72%, rgba(5, 5, 5, 0.5) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#050505', GradientType=0);
+}

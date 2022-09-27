@@ -5,7 +5,7 @@ html{
 
 body{
   font-family: $font-family;
-  color: #000;
+  color: $color-alt-3;
   font-size: $font-size-normal;
   overflow-x: hidden;
 }
@@ -16,13 +16,13 @@ body{
 
 a{
   transition: $transition-normal;
-  color: $color-main;
+  color: $color-alt-2;
   text-decoration: none;
   font-weight: $font-weight-bold;
 
   &:hover,
   &:focus{
-    color: $color-main;
+    color: $color-alt-3;
     text-decoration: underline;
   }
 }
@@ -34,18 +34,22 @@ button{
 
 h1{
   font-size: $font-size-extra-large;
+  font-family: $font-family-alt;
 }
 
 h2{
   font-size: $font-size-large;
+  font-family: $font-family-alt;
 }
 
 h3{
   font-size: $font-size-medium;
+  font-family: $font-family-alt;
 }
 
 h4{
   font-size: $font-size-normal;
+  font-family: $font-family-alt;
 }
 
 p{
