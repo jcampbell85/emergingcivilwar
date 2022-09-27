@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="45.158" height="65.527" viewBox="0 0 45.158 65.527">
+  <defs>
+    <filter id="chevron-right" x="0" y="0" width="45.158" height="65.527" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.749"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#chevron-right)">
+    <path id="chevron-right-2" data-name="chevron-right" d="M23.764,0h0L0,23.764v3.395H3.395L23.764,6.789,44.132,27.158h3.395V23.764Z" transform="translate(36.16 6) rotate(90)" fill="#fff"/>
+  </g>
+</svg>
