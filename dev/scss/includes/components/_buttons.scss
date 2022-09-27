@@ -1,3 +1,22 @@
+.btn-main{
+  display: inline-block;
+  text-align: center;
+  font-family: $font-family-alt;
+  font-weight: $font-weight-bold;
+  color: #fff;
+  background-color: $color-main;
+  padding: 10px 40px;
+  border-radius: 25px;
+  border: none;
+
+  &:hover,
+  &:focus{
+    text-decoration: none;
+    color: #fff;
+    background-color: $color-alt-1;
+  }
+}
+
 .animated-navbar-toggler{
   width: 30px;
   height: 20px;
