@@ -1,0 +1,28 @@
+.icon-card{
+  text-align: center;
+  padding: 40px 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+
+  &_image{
+    img{
+      height: 75px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 20px;
+    }
+  }
+
+  &_body{
+    flex: 1 1 auto;
+
+    h3{
+      font-weight: $font-weight-bold;
+    }
+  }
+}

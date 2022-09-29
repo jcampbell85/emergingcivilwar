@@ -1,0 +1,57 @@
+.image-card{
+  max-width: 345px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fff;
+  box-shadow: $box-shadow-light;
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+
+  &_image{
+    position: relative;
+
+    &:after{
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background-color: $color-main;
+      opacity: .5;
+      transition: $transition-normal;
+    }
+  }
+
+  &_body{
+    padding: 20px 15px;
+
+    p{
+      color: $color-alt-2;
+      font-size: $font-size-extra-small;
+      font-weight: $font-weight-normal;
+    }
+  }
+
+  &_title{
+    font-family: $font-family;
+    font-weight: $font-weight-bold;
+    color: #000;
+  }
+
+  &_date{
+    font-style: italic;
+  }
+
+  &:hover,
+  &:focus{
+    text-decoration: none;
+    box-shadow: $box-shadow-light-hover;
+
+    .image-card_image:after{
+      opacity: 0;
+    }
+  }
+}

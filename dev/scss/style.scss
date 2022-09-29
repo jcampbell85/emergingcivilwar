@@ -21,6 +21,7 @@
 * bootstrap and vendor scss files
 *************************************/
 @import "includes/vendors/bootstrap";
+@import "includes/vendors/swiper-bundle.min";
 
 /*************************************
 * main scss file with global styles
@@ -35,7 +36,10 @@
 @import "includes/components/header-search-form";
 @import "includes/components/hero";
 @import "includes/components/icon-link";
-
+@import "includes/components/image-card";
+@import "includes/components/articles-slider";
+@import "includes/components/explore-cards";
+@import "includes/components/icon-card";
 
 /* sections */
 @import "includes/header";

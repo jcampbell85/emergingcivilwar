@@ -21,4 +21,24 @@ jQuery(function($){
   //$('.navbar-toggler').on('click', function(){
   //  $('.animated-navbar-toggler').toggleClass('open');
   //});
+
+  const articlesSlider = new Swiper('#articles-slider .swiper', {
+    autoplay: false,
+    loop: true,
+    slidesPerView: 1,
+    spaceBetween: 25,
+    centeredSlides: true,
+    breakpoints: {
+      768: {
+        slidesPerView: 2
+      },
+      992: {
+        slidesPerView: 4
+      }
+    },
+    navigation: {
+      prevEl: '.articles-slider-nav.swiper-button-prev',
+      nextEl: '.articles-slider-nav.swiper-button-next'
+    }
+  });
 });
