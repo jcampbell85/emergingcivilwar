@@ -1,0 +1,45 @@
+#footer{
+  background-color: $color-main;
+  padding-top: 40px;
+  padding-bottom: 60px;
+  color: #fff;
+
+  a{
+    color: #fff;
+
+    &:hover,
+    &:focus{
+      color: #fff;
+    }
+  }
+
+  .logo-copyright{
+    margin-bottom: 40px;
+
+    img{
+      margin-bottom: 15px;
+    }
+
+    p{
+      font-size: $font-size-extra-small;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.footer-nav{
+  margin-bottom: 40px;
+
+  h4{
+    font-weight: $font-weight-bold;
+  }
+
+  ul{
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .nav-link{
+    padding: 0px;
+  }
+}
