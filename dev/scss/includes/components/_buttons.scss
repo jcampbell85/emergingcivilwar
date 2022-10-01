@@ -15,6 +15,15 @@
     color: #fff;
     background-color: $color-alt-1;
   }
+
+  &.btn-email{
+    .icon-email{
+      height: 30px;
+      width: 30px;
+      fill: #fff;
+      margin-right: 10px;
+    }
+  }
 }
 
 .animated-navbar-toggler{
