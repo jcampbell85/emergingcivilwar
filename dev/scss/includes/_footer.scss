@@ -25,6 +25,19 @@
       margin-bottom: 0;
     }
   }
+
+  .social{
+    a{
+      .social-icon{
+        fill: #fff;
+      }
+
+      &:hover,
+      &:focus{
+        fill: $color-alt-2;
+      }
+    }
+  }
 }
 
 .footer-nav{

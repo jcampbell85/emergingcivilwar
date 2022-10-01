@@ -6,7 +6,7 @@
     .social-icon{
       height: 40px;
       width: 40px;
-      fill: #fff;
+      fill: $color-main;
       transition: $transition-normal;
     }
 
@@ -15,7 +15,7 @@
       text-decoration: none;
 
       .social-icon{
-        fill: $color-alt-2;
+        fill: $color-alt-1;
       }
     }
   }
