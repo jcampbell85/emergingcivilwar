@@ -16,13 +16,13 @@ function show_template() {
 /**
  * customize the color palette
  */
-function cai_color_palette(){
+function ecw_color_palette(){
   $color_palette = array(
-    'color_main'  => '#A28C0B',
-    'color_alt_1' => '#223D62',
-    'color_alt_2' => '#f2f2f2',
-    'color_alt_3' => '#9D9D9D',
-    'color_alt_4' => '#707070',
+    'color_main'  => '#0E4353',
+    'color_alt_1' => '#8F2120',
+    'color_alt_2' => '#378E97',
+    'color_alt_3' => '#050505',
+    'color_alt_4' => '#f8f8f8',
     'black'       => '#000000',
     'white'       => '#ffffff'
   );
@@ -33,7 +33,7 @@ function cai_color_palette(){
 /**
  * customize the font sizes
  */
-function cai_font_sizes(){
+function ecw_font_sizes(){
   $font_sizes = array(
     'XS'  => 16,
     'S'   => 18,
@@ -62,8 +62,8 @@ function jquery_cdn(){
 /**
  * Enqueue scripts
  */
-add_action('wp_enqueue_scripts', 'cai_scripts');
-function cai_scripts(){
+add_action('wp_enqueue_scripts', 'ecw_scripts');
+function ecw_scripts(){
   wp_register_script(
     'bootstrap-scripts',
     'https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js',
@@ -73,7 +73,7 @@ function cai_scripts(){
   );
 
   wp_register_script(
-    'cai-scripts',
+    'ecw-scripts',
     get_stylesheet_directory_uri() . '/js/custom-scripts.min.js',
     array('jquery', 'bootstrap-scripts'),
     '',
@@ -81,14 +81,14 @@ function cai_scripts(){
   );
 
   wp_enqueue_script('bootstrap-scripts');
-  wp_enqueue_script('cai-scripts');
+  wp_enqueue_script('ecw-scripts');
 }
 
 /**
  * Add integrity check to cdn scripts
  */
-add_filter('script_loader_tag', 'cai_add_script_meta', 10, 2);
-function cai_add_script_meta($tag, $handle){
+add_filter('script_loader_tag', 'ecw_add_script_meta', 10, 2);
+function ecw_add_script_meta($tag, $handle){
   switch($handle){
     case 'jquery':
       $tag = str_replace('></script>', ' integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>', $tag);
@@ -105,27 +105,27 @@ function cai_add_script_meta($tag, $handle){
 /**
  * Enqueue styles
  */
-add_action('wp_enqueue_scripts', 'cai_styles');
-function cai_styles(){
+add_action('wp_enqueue_scripts', 'ecw_styles');
+function ecw_styles(){
   wp_register_style(
     'google-fonts',
     'https://fonts.googleapis.com/css?family=Maitree:400,700|Nunito+Sans:400,600,700|Nunito:700'
   );
 
   wp_register_style(
-    'cai-css',
+    'ecw-css',
     get_stylesheet_directory_uri() . '/style.css'
   );
 
   wp_enqueue_style('google-fonts');
-  wp_enqueue_style('cai-css');
+  wp_enqueue_style('ecw-css');
 }
 
 /**
  * Setup theme options and support
  */
-add_action('after_setup_theme', 'cai_setup');
-function cai_setup(){
+add_action('after_setup_theme', 'ecw_setup');
+function ecw_setup(){
   add_theme_support('post-thumbnails');
   //add_image_size( string $name, int $width, int $height, bool|array $crop = false )
 
@@ -154,49 +154,49 @@ function cai_setup(){
   /**
    * Define editor font sizes for blocks
    */
-  $font_sizes = cai_font_sizes();
+  $font_sizes = ecw_font_sizes();
   add_theme_support(
     'editor-font-sizes',
     array(
       array(
-        'name' => esc_html__('Extra small', 'cai'),
-        'shortName' => esc_html_x('XS', 'Font size', 'cai'),
+        'name' => esc_html__('Extra small', 'ecw'),
+        'shortName' => esc_html_x('XS', 'Font size', 'ecw'),
         'size' => $font_sizes['XS'],
         'slug' => 'extra-small'
       ),
       array(
-        'name' => esc_html__('Small', 'cai'),
-        'shortName' => esc_html_x('S', 'Font size', 'cai'),
+        'name' => esc_html__('Small', 'ecw'),
+        'shortName' => esc_html_x('S', 'Font size', 'ecw'),
         'size' => $font_sizes['S'],
         'slug' => 'small'
       ),
       array(
-        'name' => esc_html__('Normal', 'cai'),
-        'shortName' => esc_html_x('N', 'Font size', 'cai'),
+        'name' => esc_html__('Normal', 'ecw'),
+        'shortName' => esc_html_x('N', 'Font size', 'ecw'),
         'size' => $font_sizes['N'],
         'slug' => 'normal'
       ),
       array(
-        'name' => esc_html__('Medium', 'cai'),
-        'shortName' => esc_html_x('M', 'Font size', 'cai'),
+        'name' => esc_html__('Medium', 'ecw'),
+        'shortName' => esc_html_x('M', 'Font size', 'ecw'),
         'size' => $font_sizes['M'],
         'slug' => 'medium'
       ),
       array(
-        'name' => esc_html__('Large', 'cai'),
-        'shortName' => esc_html_x('L', 'Font size', 'cai'),
+        'name' => esc_html__('Large', 'ecw'),
+        'shortName' => esc_html_x('L', 'Font size', 'ecw'),
         'size' => $font_sizes['L'],
         'slug' => 'large'
       ),
       array(
-        'name' => esc_html__('Extra Large', 'cai'),
-        'shortName' => esc_html_x('XL', 'Font size', 'cai'),
+        'name' => esc_html__('Extra Large', 'ecw'),
+        'shortName' => esc_html_x('XL', 'Font size', 'ecw'),
         'size' => $font_sizes['XL'],
         'slug' => 'extra-large'
       ),
       array(
-        'name' => esc_html__('Huge', 'cai'),
-        'shortName' => esc_html_x('XXL', 'Font size', 'cai'),
+        'name' => esc_html__('Huge', 'ecw'),
+        'shortName' => esc_html_x('XXL', 'Font size', 'ecw'),
         'size' => $font_sizes['XXL'],
         'slug' => 'huge'
       )
@@ -206,43 +206,43 @@ function cai_setup(){
   /**
    * Define custom color palette for blocks
    */
-  $color_palette = cai_color_palette();
+  $color_palette = ecw_color_palette();
 
   add_theme_support(
     'editor-color-palette',
     array(
       array(
-        'name' => esc_html__('Color Main', 'cai'),
+        'name' => esc_html__('Color Main', 'ecw'),
         'slug' => 'color-main',
         'color' => $color_palette['color_main']
       ),
       array(
-        'name' => esc_html__('Color Alt 1', 'cai'),
+        'name' => esc_html__('Color Alt 1', 'ecw'),
         'slug' => 'color-alt-1',
         'color' => $color_palette['color_alt_1']
       ),
       array(
-        'name' => esc_html__('Color Alt 2', 'cai'),
+        'name' => esc_html__('Color Alt 2', 'ecw'),
         'slug' => 'color-alt-2',
         'color' => $color_palette['color_alt_2']
       ),
       array(
-        'name' => esc_html__('Color Alt 3', 'cai'),
+        'name' => esc_html__('Color Alt 3', 'ecw'),
         'slug' => 'color-alt-3',
         'color' => $color_palette['color_alt_3']
       ),
       array(
-        'name' => esc_html__('Color Alt 4', 'cai'),
+        'name' => esc_html__('Color Alt 4', 'ecw'),
         'slug' => 'color-alt-4',
         'color' => $color_palette['color_alt_4']
       ),
       array(
-        'name' => esc_html__('Black', 'cai'),
+        'name' => esc_html__('Black', 'ecw'),
         'slug' => 'black',
         'color' => $color_palette['black']
       ),
       array(
-        'name' => esc_html__('White', 'cai'),
+        'name' => esc_html__('White', 'ecw'),
         'slug' => 'white',
         'color' => $color_palette['white']
       )
@@ -256,7 +256,7 @@ function cai_setup(){
     'editor-gradient-presets',
     array(
       array(
-        'name' => esc_html__('Color Main to Color Alt 1', 'cai'),
+        'name' => esc_html__('Color Main to Color Alt 1', 'ecw'),
         'slug' => 'light-blue-to-dark-violet',
         'gradient' => 'linear-gradient(to right, ' . $color_palette['color_main'] . ' 0%, ' . $color_palette['color_alt_1'] . ' 100%)'
       )
@@ -271,17 +271,17 @@ function cai_setup(){
     'footer-nav' => 'Footer Navigation',
   ));
 
-  load_theme_textdomain('cai', get_stylesheet_directory_uri() . '/languages');
+  load_theme_textdomain('ecw', get_stylesheet_directory_uri() . '/languages');
 }
 
 /**
  * Add reusable blocks menu item
  */
-add_action('admin_menu', 'cai_reusable_blocks_admin_menu');
-function cai_reusable_blocks_admin_menu(){
+add_action('admin_menu', 'ecw_reusable_blocks_admin_menu');
+function ecw_reusable_blocks_admin_menu(){
   add_menu_page(
-    esc_html__('Reusable Blocks', 'cai'),
-    esc_html__('Reusable Blocks', 'cai'),
+    esc_html__('Reusable Blocks', 'ecw'),
+    esc_html__('Reusable Blocks', 'ecw'),
     'edit_posts',
     'edit.php?post_type=wp_block',
     '',
@@ -293,15 +293,15 @@ function cai_reusable_blocks_admin_menu(){
 /**
  * Create custom block category
  */
-add_filter('block_categories_all', 'cai_custom_block_categories', 10, 2);
-function cai_custom_block_categories($categories, $post){
+add_filter('block_categories_all', 'ecw_custom_block_categories', 10, 2);
+function ecw_custom_block_categories($categories, $post){
   return array_merge(
     $categories,
     array(
       array(
-        'title' => esc_html__('cai Custom Blocks', 'cai'),
-        'slug' => 'cai-custom-blocks',
-        'icon' => get_stylesheet_directory_uri() . '/images/icon-cai.png'
+        'title' => esc_html__('ecw Custom Blocks', 'ecw'),
+        'slug' => 'ecw-custom-blocks',
+        'icon' => get_stylesheet_directory_uri() . '/images/icon-ecw.png'
       )
     )
   );
@@ -311,46 +311,46 @@ function cai_custom_block_categories($categories, $post){
  * required files
  */
 require_once dirname(__FILE__) . '/includes/class-wp-bootstrap-navwalker.php';
-require_once dirname(__FILE__) . '/includes/cai-fallback-menus.php';
-require_once dirname(__FILE__) . '/includes/cai-custom-post-types.php';
-require_once dirname(__FILE__) . '/includes/cai-blocks.php';
-require_once dirname(__FILE__) . '/includes/cai-options-pages.php';
-require_once dirname(__FILE__) . '/includes/cai-widgets.php';
-require_once dirname(__FILE__) . '/includes/cai-register-shortcodes.php';
+require_once dirname(__FILE__) . '/includes/ecw-fallback-menus.php';
+require_once dirname(__FILE__) . '/includes/ecw-custom-post-types.php';
+require_once dirname(__FILE__) . '/includes/ecw-blocks.php';
+require_once dirname(__FILE__) . '/includes/ecw-options-pages.php';
+require_once dirname(__FILE__) . '/includes/ecw-widgets.php';
+require_once dirname(__FILE__) . '/includes/ecw-register-shortcodes.php';
 
 /**
  * Create Custom Post Types
  */
-add_action('init', 'cai_create_post_types');
+add_action('init', 'ecw_create_post_types');
 
 /**
  * Register Widgets
  */
-add_action('widgets_init', 'cai_widgets_init');
+add_action('widgets_init', 'ecw_widgets_init');
 
 /**
  * Register custom blocks
  */
-add_action('acf/init', 'cai_register_blocks');
+add_action('acf/init', 'ecw_register_blocks');
 
 /**
  * Create acf options pages
  */
-add_action('acf/init', 'cai_acf_options_pages');
+add_action('acf/init', 'ecw_acf_options_pages');
 
 /**
  * Register Shortcodes
  */
-add_action('init', 'cai_register_shortcode');
+add_action('init', 'ecw_register_shortcode');
 
 /**
  * Custom login logo
  */
-add_action('login_enqueue_scripts', 'cai_login_logo');
-function cai_login_logo(){
-  $image_width = '525';
-  $image_height = '110';
-  $image_url = get_stylesheet_directory_uri() . '/images/logo.png'; ?>
+add_action('login_enqueue_scripts', 'ecw_login_logo');
+function ecw_login_logo(){
+  $image_width = '236';
+  $image_height = '81';
+  $image_url = get_stylesheet_directory_uri() . '/images/ecwlogo-black.png'; ?>
 
   <style>
 	  #login{
@@ -369,9 +369,9 @@ function cai_login_logo(){
   </style>
 <?php }
 
-add_action('acf/input/admin_footer', 'cai_acf_color_palette');
-function cai_acf_color_palette(){
-  $color_palette = cai_color_palette();
+add_action('acf/input/admin_footer', 'ecw_acf_color_palette');
+function ecw_acf_color_palette(){
+  $color_palette = ecw_color_palette();
   $acf_palette = array();
   foreach($color_palette as $key => $value){
     $acf_palette[] = $value;
