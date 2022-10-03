@@ -1,16 +1,52 @@
 <?php
 if(!defined('ABSPATH')){ exit; }
 
-function cai_register_blocks(){
+function ecw_register_blocks(){
   if(function_exists('acf_register_block_type')){
     acf_register_block_type(array(
       'name' => 'prestyled-button',
-      'title' => esc_html__('Pre-Styled Button', 'cai'),
+      'title' => esc_html__('Pre-Styled Button', 'ecw'),
       'description' => esc_html__('Add a pre-styled button'),
-      'category' => 'cai-custom-blocks',
+      'category' => 'ecw-custom-blocks',
       'icon' => 'button',
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/prestyled-button.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'icon-content',
+      'title' => esc_html__('Icon Content', 'ecw'),
+      'description' => esc_html__('Icon on the left, content on the right. Can be linked', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/icon-content.php',
+      'supports' => array(
+        'jsx' => true
+      )
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'social-links',
+      'title' => esc_html__('Social Links', 'ecw'),
+      'description' => esc_html__('Show social links', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/social-links.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'hero-section',
+      'title' => esc_html__('Hero Section', 'ecw'),
+      'description' => esc_html__('Add a hero section', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'superhero',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/hero-section.php',
+      'supports' => array(
+        'jsx' => true
+      )
     ));
   }
 }

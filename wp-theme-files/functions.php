@@ -109,7 +109,7 @@ add_action('wp_enqueue_scripts', 'ecw_styles');
 function ecw_styles(){
   wp_register_style(
     'google-fonts',
-    'https://fonts.googleapis.com/css?family=Maitree:400,700|Nunito+Sans:400,600,700|Nunito:700'
+    'https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=League+Spartan:wght@400;700&display=swap'
   );
 
   wp_register_style(
@@ -128,6 +128,8 @@ add_action('after_setup_theme', 'ecw_setup');
 function ecw_setup(){
   add_theme_support('post-thumbnails');
   //add_image_size( string $name, int $width, int $height, bool|array $crop = false )
+  add_image_size('article-thumbnail', 400, 225, false);
+  add_image_size('card-thumbnail', 354, 320, false);
 
   add_theme_support(
     'html5',
@@ -268,7 +270,10 @@ function ecw_setup(){
    */
   register_nav_menus(array(
     'header-nav' => 'Header Navigation',
-    'footer-nav' => 'Footer Navigation',
+    'footer-nav-1' => 'Footer Navigation 1',
+    'footer-nav-2' => 'Footer Navigation 2',
+    'footer-nav-3' => 'Footer Navigation 3',
+    'footer-nav-4' => 'Footer Navigation 4',
   ));
 
   load_theme_textdomain('ecw', get_stylesheet_directory_uri() . '/languages');
