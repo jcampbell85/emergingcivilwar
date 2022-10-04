@@ -88,5 +88,18 @@ function ecw_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/icon-card.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'accordion',
+      'title' => esc_html__('Accordion', 'ecw'),
+      'description' => esc_html__('Add an accordion section', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/accordion.php',
+      'supports' => array(
+        'jsx' => true
+      )
+    ));
   }
 }
