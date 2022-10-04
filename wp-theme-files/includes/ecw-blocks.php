@@ -68,5 +68,15 @@ function ecw_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/latest-articles.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'explore-section',
+      'title' => esc_html__('Explore Section', 'ecw'),
+      'description' => esc_html__('Show a pre-laid out grid of linked boxes.', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/explore-section.php'
+    ));
   }
 }
