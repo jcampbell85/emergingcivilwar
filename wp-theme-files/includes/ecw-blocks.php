@@ -78,5 +78,15 @@ function ecw_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/explore-section.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'icon-card',
+      'title' => esc_html__('Icon Card', 'ecw'),
+      'description' => esc_html__('Add a card with an icon', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/icon-card.php'
+    ));
   }
 }
