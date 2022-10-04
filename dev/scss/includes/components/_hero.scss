@@ -2,7 +2,8 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  padding-top: 540px;
+  padding-top: 480px;
+  padding-bottom: 60px;
   position: relative;
 
   &:after{
@@ -24,7 +25,6 @@
 .hero-caption{
   max-width: 725px;
   margin: 0 auto;
-  padding-bottom: 60px;
   text-align: center;
   color: #fff;
   text-shadow: $text-shadow;

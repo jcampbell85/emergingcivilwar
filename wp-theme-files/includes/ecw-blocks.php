@@ -48,5 +48,25 @@ function ecw_register_blocks(){
         'jsx' => true
       )
     ));
+
+    acf_register_block_type(array(
+      'name' => 'image-card',
+      'title' => esc_html__('Image Card', 'ecw'),
+      'description' => esc_html__('Add an image card.', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/image-card.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'latest-articles',
+      'title' => esc_html__('Latest Articles', 'ecw'),
+      'description' => esc_html__('Show a slider of the latest articles', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/latest-articles.php'
+    ));
   }
 }
