@@ -1,80 +1,156 @@
 <?php
 if(!defined('ABSPATH')){ exit; }
 
-function cai_create_post_types(){
-  $cpt_video_args = array(
+function ecw_create_post_types(){
+  $cpt_contributor_args = array(
     'capability_type' => 'post',
     'public' => true,
     'exclude_from_search' => false,
     'publicly_queryable' => true,
     'menu_position' => 6,
-    'menu_icon' => 'dashicons-video-alt',
-    'query_var' => 'video',
+    'menu_icon' => 'dashicons-id-alt',
+    'query_var' => 'contributor',
     'has_archive' => false,
     'show_in_rest' => true,
     'supports' => array(
       'title',
-      //'editor',
+      'editor',
       'custom-fields',
       'revisions',
       'thumbnail'
     ),
     'labels' => array(
-      'name' => esc_html_x('Videos', 'post type name', 'cai'),
-      'singular_name' => esc_html_x('Video', 'post type singular name', 'cai'),
-      'menu_name' => esc_html_x('Videos', 'post type menu name', 'cai'),
-      'add_new_item' => esc_html__('Add New Video', 'cai'),
-      'search_items' => esc_html__('Search Videos', 'cai'),
-      'edit_item' => esc_html__('Edit Video', 'cai'),
-      'view_item' => esc_html__('View Video', 'cai'),
-      'all_items' => esc_html__('All Videos', 'cai'),
-      'not_found' => esc_html__('No Videos Found', 'cai')
+      'name' => esc_html_x('Contributors', 'post type name', 'ecw'),
+      'singular_name' => esc_html_x('Contributor', 'post type singular name', 'ecw'),
+      'menu_name' => esc_html_x('Contributors', 'post type menu name', 'ecw'),
+      'add_new_item' => esc_html__('Add New Contributor', 'ecw'),
+      'search_items' => esc_html__('Search Contributors', 'ecw'),
+      'edit_item' => esc_html__('Edit Contributor', 'ecw'),
+      'view_item' => esc_html__('View Contributor', 'ecw'),
+      'all_items' => esc_html__('All Contributors', 'ecw'),
+      'not_found' => esc_html__('No Contributors Found', 'ecw')
     )
   );
-  register_post_type('video', $cpt_video_args);
+  register_post_type('contributor', $cpt_contributor_args);
 
-  $tax_video_cat_args = array(
+  $tax_contributor_cat_args = array(
     'hierarchical' => true,
     'show_admin_column' => true,
     'public' => true,
     'show_in_rest' => true,
     'labels' => array(
-      'name' => esc_html_x('Video Categories', 'taxonomy name', 'cai'),
-      'singular_name' => esc_html_x('Video Category', 'taxonomy singular name', 'cai'),
-      'all_items' => esc_html__('All Video Categories', 'cai'),
-      'edit_item' => esc_html__('Edit Video Category', 'cai'),
-      'view_item' => esc_html__('View Video Category', 'cai'),
-      'update_item' => esc_html__('Update Video Category', 'cai'),
-      'add_new_item' => esc_html__('Add New Video Category', 'cai'),
-      'parent_item' => esc_html__('Parent Video Category', 'cai'),
-      'search_items' => esc_html__('Search Video Categories', 'cai'),
-      'popular_items' => esc_html__('Popular Video Categories', 'cai'),
-      'add_or_remove_item' => esc_html__('Add or Remove Video Category', 'cai'),
-      'not_found' => esc_html__('No Video Categories Found', 'cai'),
-      'back_to_items' => esc_html__('Back to Video Categories', 'cai')
+      'name' => esc_html_x('Contributor Categories', 'taxonomy name', 'ecw'),
+      'singular_name' => esc_html_x('Contributor Category', 'taxonomy singular name', 'ecw'),
+      'all_items' => esc_html__('All Contributor Categories', 'ecw'),
+      'edit_item' => esc_html__('Edit Contributor Category', 'ecw'),
+      'view_item' => esc_html__('View Contributor Category', 'ecw'),
+      'update_item' => esc_html__('Update Contributor Category', 'ecw'),
+      'add_new_item' => esc_html__('Add New Contributor Category', 'ecw'),
+      'parent_item' => esc_html__('Parent Contributor Category', 'ecw'),
+      'search_items' => esc_html__('Search Contributor Categories', 'ecw'),
+      'popular_items' => esc_html__('Popular Contributor Categories', 'ecw'),
+      'add_or_remove_item' => esc_html__('Add or Remove Contributor Category', 'ecw'),
+      'not_found' => esc_html__('No Contributor Categories Found', 'ecw'),
+      'back_to_items' => esc_html__('Back to Contributor Categories', 'ecw')
     )
   );
-  register_taxonomy('video_category', 'video', $tax_video_cat_args);
+  register_taxonomy('contributor_category', 'contributor', $tax_contributor_cat_args);
 
-  $tax_video_tag_args = array(
+  $tax_contributor_tag_args = array(
     'hierarchical' => false,
     'show_admin_column' => true,
     'public' => true,
     'show_in_rest' => true,
     'labels' => array(
-      'name' => esc_html_x('Video Tags', 'taxonomy name', 'cai'),
-      'singular_name' => esc_html_x('Video Tag', 'taxonomy singular name', 'cai'),
-      'all_items' => esc_html__('All Video Tags', 'cai'),
-      'edit_item' => esc_html__('Edit Video Tags', 'cai'),
-      'view_item' => esc_html__('View Video Tags', 'cai'),
-      'update_item' => esc_html__('Update Video Tags', 'cai'),
-      'add_new_item' => esc_html__('Add New Video Tag', 'cai'),
-      'search_items' => esc_html__('Search Video Tags', 'cai'),
-      'popular_items' => esc_html__('Popular Video Tags', 'cai'),
-      'add_or_remove_item' => esc_html__('Add or Remove Video Tag', 'cai'),
-      'not_found' => esc_html__('No Video Tags Found', 'cai'),
-      'back_to_items' => esc_html__('Back to Video Tags', 'cai')
+      'name' => esc_html_x('Contributor Tags', 'taxonomy name', 'ecw'),
+      'singular_name' => esc_html_x('Contributor Tag', 'taxonomy singular name', 'ecw'),
+      'all_items' => esc_html__('All Contributor Tags', 'ecw'),
+      'edit_item' => esc_html__('Edit Contributor Tags', 'ecw'),
+      'view_item' => esc_html__('View Contributor Tags', 'ecw'),
+      'update_item' => esc_html__('Update Contributor Tags', 'ecw'),
+      'add_new_item' => esc_html__('Add New Contributor Tag', 'ecw'),
+      'search_items' => esc_html__('Search Contributor Tags', 'ecw'),
+      'popular_items' => esc_html__('Popular Contributor Tags', 'ecw'),
+      'add_or_remove_item' => esc_html__('Add or Remove Contributor Tag', 'ecw'),
+      'not_found' => esc_html__('No Contributor Tags Found', 'ecw'),
+      'back_to_items' => esc_html__('Back to Contributor Tags', 'ecw')
     )
   );
-  register_taxonomy('video_tag', 'video', $tax_video_tag_args);
+  register_taxonomy('contributor_tag', 'contributor', $tax_contributor_tag_args);
+
+  $cpt_publication_args = array(
+    'capability_type' => 'post',
+    'public' => true,
+    'exclude_from_search' => false,
+    'publicly_queryable' => true,
+    'menu_position' => 6,
+    'menu_icon' => 'dashicons-book-alt',
+    'query_var' => 'publication',
+    'has_archive' => false,
+    'show_in_rest' => true,
+    'supports' => array(
+      'title',
+      'editor',
+      'custom-fields',
+      'revisions',
+      'thumbnail'
+    ),
+    'labels' => array(
+      'name' => esc_html_x('Publications', 'post type name', 'ecw'),
+      'singular_name' => esc_html_x('Publication', 'post type singular name', 'ecw'),
+      'menu_name' => esc_html_x('Publications', 'post type menu name', 'ecw'),
+      'add_new_item' => esc_html__('Add New Publication', 'ecw'),
+      'search_items' => esc_html__('Search Publications', 'ecw'),
+      'edit_item' => esc_html__('Edit Publication', 'ecw'),
+      'view_item' => esc_html__('View Publication', 'ecw'),
+      'all_items' => esc_html__('All Publications', 'ecw'),
+      'not_found' => esc_html__('No Publications Found', 'ecw')
+    )
+  );
+  register_post_type('publication', $cpt_publication_args);
+
+  $tax_publication_cat_args = array(
+    'hierarchical' => true,
+    'show_admin_column' => true,
+    'public' => true,
+    'show_in_rest' => true,
+    'labels' => array(
+      'name' => esc_html_x('Publication Categories', 'taxonomy name', 'ecw'),
+      'singular_name' => esc_html_x('Publication Category', 'taxonomy singular name', 'ecw'),
+      'all_items' => esc_html__('All Publication Categories', 'ecw'),
+      'edit_item' => esc_html__('Edit Publication Category', 'ecw'),
+      'view_item' => esc_html__('View Publication Category', 'ecw'),
+      'update_item' => esc_html__('Update Publication Category', 'ecw'),
+      'add_new_item' => esc_html__('Add New Publication Category', 'ecw'),
+      'parent_item' => esc_html__('Parent Publication Category', 'ecw'),
+      'search_items' => esc_html__('Search Publication Categories', 'ecw'),
+      'popular_items' => esc_html__('Popular Publication Categories', 'ecw'),
+      'add_or_remove_item' => esc_html__('Add or Remove Publication Category', 'ecw'),
+      'not_found' => esc_html__('No Publication Categories Found', 'ecw'),
+      'back_to_items' => esc_html__('Back to Publication Categories', 'ecw')
+    )
+  );
+  register_taxonomy('publication_category', 'publication', $tax_publication_cat_args);
+
+  $tax_publication_tag_args = array(
+    'hierarchical' => false,
+    'show_admin_column' => true,
+    'public' => true,
+    'show_in_rest' => true,
+    'labels' => array(
+      'name' => esc_html_x('Publication Tags', 'taxonomy name', 'ecw'),
+      'singular_name' => esc_html_x('Publication Tag', 'taxonomy singular name', 'ecw'),
+      'all_items' => esc_html__('All Publication Tags', 'ecw'),
+      'edit_item' => esc_html__('Edit Publication Tags', 'ecw'),
+      'view_item' => esc_html__('View Publication Tags', 'ecw'),
+      'update_item' => esc_html__('Update Publication Tags', 'ecw'),
+      'add_new_item' => esc_html__('Add New Publication Tag', 'ecw'),
+      'search_items' => esc_html__('Search Publication Tags', 'ecw'),
+      'popular_items' => esc_html__('Popular Publication Tags', 'ecw'),
+      'add_or_remove_item' => esc_html__('Add or Remove Publication Tag', 'ecw'),
+      'not_found' => esc_html__('No Publication Tags Found', 'ecw'),
+      'back_to_items' => esc_html__('Back to Publication Tags', 'ecw')
+    )
+  );
+  register_taxonomy('publication_tag', 'publication', $tax_publication_tag_args);
 }

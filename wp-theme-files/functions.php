@@ -321,7 +321,7 @@ require_once dirname(__FILE__) . '/includes/ecw-custom-post-types.php';
 require_once dirname(__FILE__) . '/includes/ecw-blocks.php';
 require_once dirname(__FILE__) . '/includes/ecw-options-pages.php';
 require_once dirname(__FILE__) . '/includes/ecw-widgets.php';
-require_once dirname(__FILE__) . '/includes/ecw-register-shortcodes.php';
+//require_once dirname(__FILE__) . '/includes/ecw-register-shortcodes.php';
 
 /**
  * Create Custom Post Types
@@ -346,7 +346,7 @@ add_action('acf/init', 'ecw_acf_options_pages');
 /**
  * Register Shortcodes
  */
-add_action('init', 'ecw_register_shortcode');
+//add_action('init', 'ecw_register_shortcode');
 
 /**
  * Custom login logo

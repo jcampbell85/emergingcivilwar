@@ -46,8 +46,8 @@ if($latest->have_posts()):
                 $card_args['link'] = get_the_permalink($article_id);
                 $card_args['title'] = get_the_title($article_id);
                 $card_args['content'] = '';
-                $card_args['author'] = get_the_author_meta('display_name');
-                $card_args['date'] = get_the_date('F j, Y', $article_id);
+                $card_args['author'] = get_the_author();
+                $card_args['date'] = get_the_date('', $article_id);
 
                 get_template_part('partials/content', 'image_card', $card_args);
               ?>
