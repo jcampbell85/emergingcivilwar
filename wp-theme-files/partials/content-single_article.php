@@ -36,6 +36,8 @@
           }
         echo '</div>';
       }
+
+      get_template_part('partials/content', 'edit_link');
     ?>
   </footer>
 

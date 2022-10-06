@@ -236,6 +236,27 @@
         </svg>
         Email
       </a>
+
+      <div class="search-filter mx-5">
+        <form id="searchform-body" action="" method="get" role="search">
+          <div class="input-group flex-norwrap">
+            <input type="search" id="search" class="form-control" name="s" placeholder="Search" />
+            <button type="submit" id="search-button" class="btn-search" aria-label="Search">
+              <svg class="search-icon">
+                <use xlink:href="#icon-search" />
+              </svg>
+            </button> 
+          </div>
+        </form>
+
+        <!--https://select2.org/getting-started/installation-->
+        <select class="cat-select form-select">
+          <option value="-1">Select Category</option>
+          <option value="0">Option 1</option>
+          <option value="1">Option 2</option>
+          <option value="2">Option 3</option>
+        </select>
+      </div>
     </div>
   </main>
 

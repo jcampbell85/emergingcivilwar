@@ -41,4 +41,10 @@ jQuery(function($){
       nextEl: '.articles-slider-nav.swiper-button-next'
     }
   });
+
+  $('#cat').on('change', function(){
+    var catSlug = $(this).val();
+    var newLocation = ecwInfo['home_url'] + '/category/' + catSlug;
+    window.location.href = newLocation;
+  });
 });

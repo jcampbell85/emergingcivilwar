@@ -30,3 +30,96 @@
   border-radius: 25px;
   background-color: #fff;
 }
+
+/* header search form */
+#off-canvas-search-form {
+  display: none;
+  float: right;
+  box-shadow: $box-shadow-darker;
+
+  animation-duration: .5s;
+  animation-fill-mode: both;
+  animation-name: slideInRight;
+
+  .form-control {
+    border: none;
+
+    &::placeholder {
+      font-style: italic;
+    }
+  }
+}
+
+.icon-search-form {
+  height: 30px;
+  width: 30px;
+  fill: $color-main;
+}
+
+.icon-close-search-form {
+  height: 40px;
+  width: 40px;
+  fill: #fff;
+}
+
+.btn-search-form {
+  border: none;
+  background-color: #fff;
+  border-bottom: 4px solid $color-alt-1;
+}
+
+.btn-close-search-form {
+  border: none;
+  background-color: $color-alt-1;
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* search and filter forms */
+.search-filter{
+  margin-top: 60px;
+  margin-bottom: 40px;
+
+  .form-select{
+    display: inline-block;
+    border: 2px solid $color-main;
+    border-radius: 50px;
+    margin-left: 20px;
+    width: auto;
+  }
+}
+#searchform-body{
+  display: inline-block;
+
+  .form-control{
+    border-bottom-left-radius: 50px;
+    border-top-left-radius: 50px;
+    border-color: $color-main;
+    border-width: 2px;
+    border-right: none;
+  }
+}
+
+.btn-search{
+  background-color: #fff;
+  border: 2px solid $color-main;
+  border-bottom-right-radius: 50px;
+  border-top-right-radius: 50px;
+  border-left: none;
+  padding-right: 20px;
+
+  .search-icon{
+    height: 25px;
+    width: 25px;
+    fill: $color-main;
+  }
+}

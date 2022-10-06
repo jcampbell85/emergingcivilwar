@@ -114,6 +114,6 @@
       </nav>
     </div>
     <div id="off-canvas-search-form" class="">
-      <?php echo get_search_form(); ?>
+      <?php echo get_ecw_search_form('header'); ?>
     </div>
   </header>

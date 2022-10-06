@@ -1,4 +1,4 @@
-<form id="searchform" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
+<form id="searchform-header" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
   <div class="input-group">
     <button type="button" class="btn-search-form">
       <svg class="icon-search-form">

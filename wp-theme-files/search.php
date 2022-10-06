@@ -8,5 +8,24 @@
  *  echo sprintf(esc_html__('Showing results for "%s"', 'cai'), $result);
  */
 get_header(); ?>
-
+<main id="main">
+  <div class="container-fluid">
+    <?php if(have_posts()): ?>
+      <header class="article-header">
+        <?php
+          printf(
+            esc_html__('Showing results for "%s"', 'ecw'),
+            '<em>' . esc_html(get_search_query()) . '</em>';
+          );
+        ?>
+      </header>
+      <div class="article-main">
+        <?php get_template_part('partials/content', 'excerpt'); ?>
+      </div>
+      <?php get_template_part('partials/content', 'pagination'); ?>
+    <?php else: ?>
+      <?php get_template_part('partials/content', 'none'); ?>
+    <?php endif; ?>
+  </div>
+</main>
 <?php get_footer();

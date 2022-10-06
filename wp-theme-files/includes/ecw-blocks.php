@@ -101,5 +101,35 @@ function ecw_register_blocks(){
         'jsx' => true
       )
     ));
+
+    acf_register_block_type(array(
+      'name' => 'post-archive',
+      'title' => esc_html__('ECW Post Archive', 'ecw'),
+      'description' => esc_html__('Show an archive of blog posts.', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/post-archive.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'contributors-list',
+      'title' => esc_html__('Contributors List', 'ecw'),
+      'description' => esc_html__('Display a list of contributors by category', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/contributors-list.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'book-review-archive',
+      'title' => esc_html__('Book Review Archive', 'ecw'),
+      'description' => esc_html__('Show an archive of the Book Review category', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/book-review-archive.php'
+    ));
   }
 }

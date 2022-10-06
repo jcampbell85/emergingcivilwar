@@ -82,6 +82,14 @@ function ecw_scripts(){
 
   wp_enqueue_script('bootstrap-scripts');
   wp_enqueue_script('ecw-scripts');
+
+  wp_add_inline_script(
+    'ecw-scripts',
+    'const ecwInfo = ' . json_encode(array(
+      'homeUrl' => home_url()
+    )),
+    'before'
+  );
 }
 
 /**
@@ -392,3 +400,44 @@ function ecw_acf_color_palette(){
     })(jQuery);
   </script>
 <?php }
+
+function get_ecw_search_form($location = 'header'){
+  if($location == 'header'): ?>
+    <form id="searchform-header" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
+      <div class="input-group">
+        <button type="button" class="btn-search-form">
+          <svg class="icon-search-form">
+            <use xlink:href="#icon-search" />
+          </svg>
+        </button>
+        <input type="text" 
+            id="s" 
+            name="s" 
+            class="form-control" 
+            placeholder="<?php echo esc_attr__('Search...', 'ecw'); ?>"
+            aria-label="<?php echo esc_attr__('Search', 'ecw'); ?>" />
+        <button type="button" class="btn-close-search-form">
+          <svg class="icon-close-search-form">
+            <use xlink:href="#icon-close" />
+          </svg>
+        </button>
+      </div>
+    </form>
+  <?php else: ?>
+    <form id="searchform-body" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
+      <div class="input-group flex-norwrap">
+        <input type="search" 
+            id="search" 
+            class="form-control" 
+            name="s" 
+            placeholder="<?php echo esc_attr__('Search', 'ecw'); ?>"
+            aria-label="<?php echo esc_attr__('Search', 'ecw'); ?>" />
+        <button type="submit" id="search-button" class="btn-search" aria-label="Search">
+          <svg class="search-icon">
+            <use xlink:href="#icon-search" />
+          </svg>
+        </button> 
+      </div>
+    </form>
+  <?php endif; 
+}
