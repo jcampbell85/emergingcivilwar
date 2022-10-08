@@ -3,17 +3,15 @@ $cat = get_field('contributor_category', 'ecw');
 $contributors = new WP_Query(array(
   'post_type' => 'contributor',
   'post_status' => 'publish',
-  'posts_per_page' => -1
+  'posts_per_page' => -1,
+  'tax_query' => array(
+    array(
+      'taxonomy' => 'contributor',
+      'field' => 'term_id',
+      'terms' => $cat
+    )
+  )
 ));
-
-if($cat){
-  if(is_array($cat)){
-    $contributors['category__in'] = $cat;
-  }
-  else{
-    $contributors['cat'] = $cat;
-  }
-}
 
 if($contributors->have_posts()){
   echo '<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">';
@@ -22,17 +20,10 @@ if($contributors->have_posts()){
       echo '<div class="col">';
         $card_args = array();
         $contributor_id = get_the_ID();
+        $contributor_thumbnail = ecw_get_thumbnail('contributor_image', 'card-thumbnail', $contributor_id);
 
-        if(has_post_thumbnail($contributor_id)){
-          $card_args['image_url'] = get_the_post_thumbnail_url($contributor_id, 'card-thumbnail');
-          $card_args['image_alt'] = get_post_meta(get_post_thumbnail_id($contributor_id), '_wp_attachment_image_alt', true);
-        }
-        else{
-          $default_image = get_field('default_contributor_image', 'option');
-          $card_args['image_url'] = $default_image['sizes']['card-thumbnail'];
-          $card_args['image_alt'] = $default_image['alt'];
-        }
-
+        $card_args['image_url'] = $contributor_thumbnail['image_url'];
+        $card_args['image_alt'] = $contributor_thumbnail['image_alt'];
         $card_args['link'] = get_permalink($contributor_id);
         $card_args['title'] = get_the_title($contributor_id);
         $card_args['content'] = get_field('contributor_title', $contributor_id);

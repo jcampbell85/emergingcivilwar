@@ -47,17 +47,10 @@ if($latest->have_posts()):
               <?php
                 $card_args = array();
                 $article_id = get_the_ID();
-                
-                if(has_post_thumbnail($article_id)){
-                  $card_args['image_url'] = get_the_post_thumbnail_url($article_id, 'article-thumbnail');
-                  $card_args['image_alt'] = get_post_meta(get_post_thumbnail_id($article_id), '_wp_attachment_image_alt', true);
-                }
-                else{
-                  $default_image = get_field('default_article_image', 'option');
-                  $card_args['image_url'] = $default_image['sizes']['article-thumbnail'];
-                  $card_args['image_alt'] = $default_image['alt'];
-                }
+                $article_thumbnail = ecw_get_thumbnail('article_image', 'article-thumbnail', $article_id);
 
+                $card_args['image_url'] = $article_thumbnail['image_url'];
+                $card_args['image_alt'] = $article_thumbnail['image_alt'];
                 $card_args['link'] = get_the_permalink($article_id);
                 $card_args['title'] = get_the_title($article_id);
                 $card_args['content'] = '';
@@ -89,17 +82,10 @@ if($latest->have_posts()):
           <?php
             $card_args = array();
             $article_id = get_the_ID();
+            $article_thumbnail = ecw_get_thumbnail('article_image', 'article-thumbnail', $article_id);
 
-            if(has_post_thumbnail($article_id)){
-              $card_args['image_url'] = get_the_post_thumbnail_url($article_id, 'article-thumbnail');
-              $card_args['image_alt'] = get_post_meta(get_post_thumbnail_id($article_id), '_wp_attachment_image_alt', true);
-            }
-            else{
-              $default_image = get_field('default_article_image', 'option');
-              $card_args['image_url'] = $default_image['sizes']['article-thumbnail'];
-              $card_args['image_alt'] = $default_image['alt'];
-            }
-
+            $card_args['image_url'] = $article_thumbnail['image_url'];
+            $card_args['image_alt'] = $article_thumbnail['image_alt'];
             $card_args['link'] = get_permalink($article_id);
             $card_args['title'] = get_the_title($article_id);
             $card_args['content'] = '';

@@ -115,22 +115,22 @@ function ecw_create_post_types(){
     'public' => true,
     'show_in_rest' => true,
     'labels' => array(
-      'name' => esc_html_x('Publication Categories', 'taxonomy name', 'ecw'),
-      'singular_name' => esc_html_x('Publication Category', 'taxonomy singular name', 'ecw'),
-      'all_items' => esc_html__('All Publication Categories', 'ecw'),
-      'edit_item' => esc_html__('Edit Publication Category', 'ecw'),
-      'view_item' => esc_html__('View Publication Category', 'ecw'),
-      'update_item' => esc_html__('Update Publication Category', 'ecw'),
-      'add_new_item' => esc_html__('Add New Publication Category', 'ecw'),
-      'parent_item' => esc_html__('Parent Publication Category', 'ecw'),
-      'search_items' => esc_html__('Search Publication Categories', 'ecw'),
-      'popular_items' => esc_html__('Popular Publication Categories', 'ecw'),
-      'add_or_remove_item' => esc_html__('Add or Remove Publication Category', 'ecw'),
-      'not_found' => esc_html__('No Publication Categories Found', 'ecw'),
-      'back_to_items' => esc_html__('Back to Publication Categories', 'ecw')
+      'name' => esc_html_x('Publication Series', 'taxonomy name', 'ecw'),
+      'singular_name' => esc_html_x('Publication Series', 'taxonomy singular name', 'ecw'),
+      'all_items' => esc_html__('All Publication Series', 'ecw'),
+      'edit_item' => esc_html__('Edit Publication Series', 'ecw'),
+      'view_item' => esc_html__('View Publication Series', 'ecw'),
+      'update_item' => esc_html__('Update Publication Series', 'ecw'),
+      'add_new_item' => esc_html__('Add New Publication Series', 'ecw'),
+      'parent_item' => esc_html__('Parent Publication Series', 'ecw'),
+      'search_items' => esc_html__('Search Publication Series', 'ecw'),
+      'popular_items' => esc_html__('Popular Publication Series', 'ecw'),
+      'add_or_remove_item' => esc_html__('Add or Remove Publication Series', 'ecw'),
+      'not_found' => esc_html__('No Publication Series Found', 'ecw'),
+      'back_to_items' => esc_html__('Back to Publication Series', 'ecw')
     )
   );
-  register_taxonomy('publication_category', 'publication', $tax_publication_cat_args);
+  register_taxonomy('publication_series', 'publication', $tax_publication_cat_args);
 
   $tax_publication_tag_args = array(
     'hierarchical' => false,

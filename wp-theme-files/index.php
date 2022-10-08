@@ -6,7 +6,7 @@
         while(have_posts()){
           the_post();
           if(is_archive() || is_search()){
-            get_template_part('partials/content', 'excerpt'); 
+            get_template_part('partials/content', 'post_summary'); 
           }
           else{
             the_content();

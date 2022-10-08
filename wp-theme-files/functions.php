@@ -401,7 +401,7 @@ function ecw_acf_color_palette(){
   </script>
 <?php }
 
-function get_ecw_search_form($location = 'header'){
+function get_ecw_search_form($location = 'header', $category_name = ''){
   if($location == 'header'): ?>
     <form id="searchform-header" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
       <div class="input-group">
@@ -425,6 +425,7 @@ function get_ecw_search_form($location = 'header'){
     </form>
   <?php else: ?>
     <form id="searchform-body" action="<?php echo esc_url(home_url()); ?>" method="get" role="search">
+      <input type="hidden" id="category_name" name="category_name" value="<?php echo $category_name; ?>" />
       <div class="input-group flex-norwrap">
         <input type="search" 
             id="search" 
@@ -440,4 +441,24 @@ function get_ecw_search_form($location = 'header'){
       </div>
     </form>
   <?php endif; 
+}
+
+function ecw_get_thumbnail($image_type = 'article_image', $thumbnail_size = 'article-thumbnail', $post_id){
+  $thumbnail = array();
+
+  if(has_post_thumbnail($post_id)){
+    $thumbnail['image_url'] = get_the_post_thumbnail_url($post_id, $thumbnail_size);
+    $thumbnail['image_alt'] = get_post_meta(get_post_thumbnail_id($post_id), '_wp_attachment_image_alt', true);
+  }
+  else{
+    $default_image = get_field('default_' . $image_type, 'option');
+    $thumbnail['image_url'] = $default_image['sizes'][$thumbnail_size];
+    $thumbnail['image_alt'] = $default_image['alt'];
+  }
+
+  return $thumbnail;
+}
+
+function ecw_get_trimmed_excerpt($number_of_words, $post_id){
+  return wp_trim_words(get_the_excerpt($post_id), $number_of_words);
 }

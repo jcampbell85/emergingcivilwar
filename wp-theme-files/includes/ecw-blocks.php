@@ -131,5 +131,15 @@ function ecw_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/book-review-archive.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'series-publications',
+      'title' => esc_html__('Series Publications' , 'ecw'),
+      'description' => esc_html__('Show a list of publications in a selected series', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/series-publications.php'
+    ));
   }
 }

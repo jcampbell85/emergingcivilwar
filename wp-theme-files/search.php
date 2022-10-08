@@ -20,7 +20,7 @@ get_header(); ?>
         ?>
       </header>
       <div class="article-main">
-        <?php get_template_part('partials/content', 'excerpt'); ?>
+        <?php get_template_part('partials/content', 'post_summary'); ?>
       </div>
       <?php get_template_part('partials/content', 'pagination'); ?>
     <?php else: ?>
