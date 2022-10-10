@@ -92,3 +92,35 @@
 .right{
   margin-left: auto;
 }
+
+.alignnone{
+  margin: 0px 25px 25px;
+}
+.aligncenter{
+  margin: 0px auto 25px;
+}
+.alignleft{
+  float: left;
+  margin: 0px 25px 25px 0px;
+}
+.alignright{
+  float: right;
+  margin: 0px 0px 25px 25px;
+}
+.wp-block-image{
+  .alignnone>figcaption,
+  img.alignnone+figcaption,
+  .aligncenter>figcaption,
+  img.aligncenter+figcaption,
+  .alignleft>figcaption,
+  img.aligncenter+figcaption,
+  .alignright>figcaption,
+  img.alignright+figcaption{
+    margin-top: -25px;
+  }
+}
+
+.wp-caption-text{
+  font-size: $font-size-extra-small;
+  text-align: center;
+}

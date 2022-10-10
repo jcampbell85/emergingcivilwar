@@ -13,21 +13,46 @@
 @import "../../node_modules/bootstrap/scss/utilities";
 @import "../../node_modules/bootstrap/scss/containers";
 @import "../../node_modules/bootstrap/scss/card";
+@import "../../node_modules/bootstrap/scss/accordion";
 @import "../../node_modules/bootstrap/scss/grid";
 @import "../../node_modules/bootstrap/scss/helpers";
 @import "../../node_modules/bootstrap/scss/utilities/api";
 
 /* vendors */
-
+@import "includes/vendors/swiper-bundle.min";
 
 /* components */
 @import "main";
-
+@import "includes/components/buttons";
+@import "includes/components/hero";
+@import "includes/components/icon-link";
+@import "includes/components/image-card";
+@import "includes/components/articles-slider";
+@import "includes/components/explore-cards";
+@import "includes/components/icon-card";
+@import "includes/components/forms";
+@import "includes/components/social";
+@import "includes/components/accordion";
+@import "includes/components/horizontal-card";
 
 @import "wordpress";
 
 .wp-block{
   max-width: none;
+}
+.edit-post-layout {
+  padding-bottom: 25px;
+}
+.container-fluid {
+  margin-left: auto;
+  margin-right: auto;
+}
+.container-breakout,
+.wp-block-cover.alignfull {
+  width: 100% !important;
+  left: 0;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .text-center{

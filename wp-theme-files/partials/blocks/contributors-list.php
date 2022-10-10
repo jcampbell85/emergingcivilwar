@@ -1,5 +1,5 @@
 <?php
-$cat = get_field('contributor_category', 'ecw');
+$cat = get_field('contributor_category');
 $contributors = new WP_Query(array(
   'post_type' => 'contributor',
   'post_status' => 'publish',

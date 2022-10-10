@@ -81,6 +81,7 @@ function ecw_create_post_types(){
   $cpt_publication_args = array(
     'capability_type' => 'post',
     'public' => true,
+    //'hierarchical' => true,
     'exclude_from_search' => false,
     'publicly_queryable' => true,
     'menu_position' => 6,
@@ -93,7 +94,8 @@ function ecw_create_post_types(){
       'editor',
       'custom-fields',
       'revisions',
-      'thumbnail'
+      'thumbnail',
+      'page-attributes'
     ),
     'labels' => array(
       'name' => esc_html_x('Publications', 'post type name', 'ecw'),

@@ -27,7 +27,7 @@
             if($header_logo): ?>
               <img src="<?php echo esc_url($header_logo['url']); ?>"  class="" alt="<?php echo esc_attr($header_logo['alt']); ?>" />
           <?php else: ?>
-            <h1><?php echo esc_html(bloginfo['name']); ?></h1>
+            <h1><?php echo esc_html(bloginfo('name')); ?></h1>
           <?php endif; ?>
         </a>
 
@@ -130,7 +130,7 @@
         <?php
           $caption_type = get_field('hero_caption_type');
           if($caption_type == 'text_editor'){
-            the_field('hero_caption_editor'));
+            the_field('hero_caption_editor');
           }
           elseif($caption_type == 'fixed_fields'){
             $caption_title = get_field('hero_caption_title');
