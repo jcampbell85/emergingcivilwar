@@ -1,0 +1,47 @@
+.horizontal-card{
+  display: block;
+  margin: 40px auto;
+  box-shadow: $box-shadow;
+
+  .image-side{
+    background-color: #61878a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    transition: $transition-normal;
+  }
+
+  .text-side{
+    padding: 15px;
+  }
+
+  &_title{
+    color: #000;
+    margin-bottom: 0;
+  }
+
+  p{
+    color: #9d9d9d;
+    font-weight: $font-weight-normal;
+    transition: $transition-normal;
+  }
+
+  &:hover{
+    text-decoration: none;
+    box-shadow: $box-shadow-light-hover;
+
+    .image-side{
+      background-color: #fff;
+    }
+
+    p{
+      color: #000;
+      font-weight: $font-weight-normal;
+
+      a{
+        color: #000;
+      }
+    }
+  }
+}

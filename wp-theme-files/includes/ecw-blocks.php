@@ -37,19 +37,6 @@ function ecw_register_blocks(){
     ));
 
     acf_register_block_type(array(
-      'name' => 'hero-section',
-      'title' => esc_html__('Hero Section', 'ecw'),
-      'description' => esc_html__('Add a hero section', 'ecw'),
-      'category' => 'ecw-custom-blocks',
-      'icon' => 'superhero',
-      'align' => 'full',
-      'render_template' => get_stylesheet_directory() . '/partials/blocks/hero-section.php',
-      'supports' => array(
-        'jsx' => true
-      )
-    ));
-
-    acf_register_block_type(array(
       'name' => 'image-card',
       'title' => esc_html__('Image Card', 'ecw'),
       'description' => esc_html__('Add an image card.', 'ecw'),
@@ -110,6 +97,16 @@ function ecw_register_blocks(){
       'icon' => 'screenoptions',
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/post-archive.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'author-archive',
+      'title' => esc_html__('Author Archive', 'ecw'),
+      'description' => esc_html__('Show an archive of blog posts by selected author', 'ecw'),
+      'category' => 'ecw-custom-blocks',
+      'icon' => 'screenoptions',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/author-archive.php'
     ));
 
     acf_register_block_type(array(

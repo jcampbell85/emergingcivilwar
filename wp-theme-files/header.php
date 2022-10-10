@@ -117,3 +117,36 @@
       <?php echo get_ecw_search_form('header'); ?>
     </div>
   </header>
+
+  <?php
+    $hero_image = get_field('hero_image');
+    if(!$hero_image){
+      $hero_image = get_field('default_hero_image', 'option');
+    }
+  ?>
+  <section id="hero" class="hero" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>);">
+    <div class="container-fluid">
+      <div class="hero-caption">
+        <?php
+          $caption_type = get_field('hero_caption_type');
+          if($caption_type == 'text_editor'){
+            the_field('hero_caption_editor'));
+          }
+          elseif($caption_type == 'fixed_fields'){
+            $caption_title = get_field('hero_caption_title');
+            $caption_subtitle = get_field('hero_caption_subtitle');
+            $caption_link = get_field('hero_caption_link');
+            if($caption_title){
+              echo '<h1>' . esc_html($caption_title) . '</h1>';
+            }
+            if($caption_subtitle){
+              echo '<p>' . esc_html($caption_subtitle) . '</p>';
+            }
+            if($caption_link){
+              echo '<a href="' . esc_url($caption_link['url']) . '" class="btn-main">' . esc_html($caption_link['title']) . '</a>';
+            }
+          }
+        ?>
+      </div>
+    </div>
+  </section>

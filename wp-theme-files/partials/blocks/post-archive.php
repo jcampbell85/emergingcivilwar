@@ -1,6 +1,6 @@
 <div class="search-filter">
   <?php 
-    get_ecw_search_form(('body'));
+    get_ecw_search_form('body');
 
     wp_dropdown_categories(array(
       'show_option_none' => esc_html__('Select Category', 'ecw'),

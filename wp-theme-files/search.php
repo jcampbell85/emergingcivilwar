@@ -18,6 +18,9 @@ get_header(); ?>
             '<em>' . esc_html(get_search_query()) . '</em>';
           );
         ?>
+        <div class="search-page-form mx-4">
+          <?php get_ecw_search_form('body'); ?>
+        </div>
       </header>
       <div class="article-main">
         <?php get_template_part('partials/content', 'post_summary'); ?>

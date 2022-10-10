@@ -123,3 +123,13 @@ img.alignright{
 .comment-list{
   list-style: none;
 }
+
+.box-shadow{
+  box-shadow: $box-shadow-light;
+}
+.box-shadow-dark{
+  box-shadow: $box-shadow-dark;
+}
+.text-shadow{
+  text-shadow: $text-shadow;
+}
