@@ -40,7 +40,8 @@
   }
 }
 
-.footer-nav{
+.footer-nav,
+.widget_nav_menu{
   margin-bottom: 40px;
 
   h4{
@@ -50,6 +51,10 @@
   ul{
     list-style: none;
     padding-left: 0;
+
+    a{
+      font-weight: $font-weight-normal;
+    }
   }
 
   .nav-link{

@@ -130,6 +130,18 @@ function ecw_styles(){
 }
 
 /**
+ * Enqueue block editor styles
+ */
+//add_action('enqueue_block_editor_assets', 'ecw_admin_styles');
+//function ecw_admin_styles(){
+//  wp_enqueue_style(
+//    'ecw-editor-style',
+//    get_stylesheet_directory_uri() . '/editor.css',
+//    array('wp-edit-blocks')
+//  );
+//}
+
+/**
  * Setup theme options and support
  */
 add_action('after_setup_theme', 'ecw_setup');
@@ -153,7 +165,7 @@ function ecw_setup(){
   );
 
   add_theme_support('editor-styles');
-  add_theme_support('wp-block-styles');
+  //add_theme_support('wp-block-styles');
   add_theme_support('responsive-embeds');
   add_theme_support('align-wide');
   add_theme_support('custom-line-height');
@@ -258,20 +270,6 @@ function ecw_setup(){
       )
     )
   );  
-
-  /**
-   * Define custom gradient presets
-   */
-  add_theme_support(
-    'editor-gradient-presets',
-    array(
-      array(
-        'name' => esc_html__('Color Main to Color Alt 1', 'ecw'),
-        'slug' => 'light-blue-to-dark-violet',
-        'gradient' => 'linear-gradient(to right, ' . $color_palette['color_main'] . ' 0%, ' . $color_palette['color_alt_1'] . ' 100%)'
-      )
-    )
-  );
 
   /**
    * Register Navs

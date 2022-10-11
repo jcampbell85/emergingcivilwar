@@ -134,7 +134,7 @@
                 </div>
                 <div class="col-lg-3">
                   <div class="social">
-                    <?php get_template_part('partials', 'social_links'); ?>
+                    <?php get_template_part('partials/social_links'); ?>
                   </div>
                 </div>
               </div>
