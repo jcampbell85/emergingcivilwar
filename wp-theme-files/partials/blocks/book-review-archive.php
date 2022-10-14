@@ -8,12 +8,16 @@
 
 <?php
 $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+$orderby = get_query_var('orderby') ? get_query_var('orderby') : 'date';
+$order = get_query_var('order') ? get_query_var('order') : 'DESC';
 
 $reviews_args = array(
   'post_type' => 'post',
   'post_status' => 'publish',
   'paged' => $paged,
-  'category_name' => 'book-review'
+  'category_name' => 'book-review',
+  'orderby' => $orderby,
+  'order' => $order
 );
 
 $reviews = new WP_Query($reviews_args);
@@ -30,9 +34,9 @@ if($reviews->have_posts()){
         $card_args['image_alt'] = $review_thumbnail['image_alt'];
         $card_args['link'] = get_permalink($review_id);
         $card_args['title'] = get_the_title($review_id);
-        $card_args['content'] = ecw_get_trimmed_excerpt(20, $review_id),
+        $card_args['content'] = ecw_get_trimmed_excerpt(20, $review_id);
         $card_args['author'] = '';
-        $card_args['date'] = ge_the_date('', $review_id);
+        $card_args['date'] = get_the_date('', $review_id);
 
         get_template_part('partials/content', 'image_card', $card_args);
       echo '</div>';

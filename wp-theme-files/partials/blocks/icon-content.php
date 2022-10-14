@@ -1,5 +1,5 @@
 <?php
-$class = 'icon-link';
+$class = 'icon-link align-items-start justify-content-start';
 if(!empty($block['className'])){
   $class .= ' ' . $block['className'];
 }
@@ -7,8 +7,13 @@ if(!empty($block['className'])){
 $icon_content_link = get_field('icon_content_link');
 $icon_content_icon = get_field('icon_content_icon');
 
+$onclick = '';
+if(is_admin()){
+  $onclick = ' onclick="return false;"';
+}
+
 if($icon_content_link): ?>
-  <a href="<?php echo esc_url($icon_content_link['url']); ?>" class="<?php echo esc_attr($class); ?>">
+  <a href="<?php echo esc_url($icon_content_link['url']); ?>" class="<?php echo esc_attr($class); ?>" <?php echo $onclick; ?>>
 <?php else: ?>
   <div class="<?php echo esc_attr($class); ?>">
 <?php endif; ?>

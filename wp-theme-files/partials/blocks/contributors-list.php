@@ -6,7 +6,7 @@ $contributors = new WP_Query(array(
   'posts_per_page' => -1,
   'tax_query' => array(
     array(
-      'taxonomy' => 'contributor',
+      'taxonomy' => 'contributor_category',
       'field' => 'term_id',
       'terms' => $cat
     )

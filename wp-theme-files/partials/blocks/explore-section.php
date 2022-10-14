@@ -1,4 +1,10 @@
-<section class="explore-cards mt-n175">
+<?php
+  $class = 'explore-cards';
+  if(!empty($block['className'])){
+    $class .= ' ' . $block['className'];
+  }
+?>
+<section class="<?php echo esc_attr($class); ?>">
   <div class="row">
     <div class="col-lg-6">
       <?php
@@ -12,7 +18,7 @@
           <?php if($card_1_icon): ?>
             <img src="<?php echo esc_url($card_1_icon['url']); ?>" alt="<?php echo esc_attr($card_1_icon['alt']); ?>" />
           <?php endif; ?>
-          <h3><?php the_field('explore_card_1_title'); ?></h3>
+          <h3><?php echo esc_html($card_1_link['title']); ?></h3>
         </div>
       </a>
     </div>
@@ -30,7 +36,7 @@
               <?php if($card_2_icon): ?>
                 <img src="<?php echo esc_url($card_2_icon['url']); ?>" alt="<?php echo esc_attr($card_2_icon['alt']); ?>" />
               <?php endif; ?>
-              <h4><?php the_field('explore_card_2_title'); ?></h4>
+              <h4><?php echo esc_html($card_2_link['title']); ?></h4>
             </div>
           </a>  
         </div>
@@ -46,7 +52,7 @@
               <?php if($card_3_icon): ?>
                 <img src="<?php echo esc_url($card_3_icon['url']); ?>" alt="<?php echo esc_attr($card_3_icon['alt']); ?>" />
               <?php endif; ?>
-              <h4><?php the_field('explore_card_3_title'); ?></h4>
+              <h4><?php echo esc_html($card_3_link['title']); ?></h4>
             </div>
           </a>
         </div>
@@ -64,7 +70,7 @@
               <?php if($card_4_icon): ?>
                 <img src="<?php echo esc_url($card_4_icon['url']); ?>" alt="<?php echo esc_attr($card_4_icon['alt']); ?>" />
               <?php endif; ?>
-              <h4><?php the_field('explore_card_4_title'); ?></h4>
+              <h4><?php echo esc_html($card_4_link['title']); ?></h4>
             </div>
           </a>
         </div>
@@ -80,7 +86,7 @@
               <?php if($card_5_icon): ?>
                 <img src="<?php echo esc_url($card_5_icon['url']); ?>" alt="<?php echo esc_attr($card_5_icon['alt']); ?>" />
               <?php endif; ?>
-              <h4><?php the_field('explore_card_5_title'); ?></h4>
+              <h4><?php echo esc_html($card_5_link['title']); ?></h4>
             </div>
           </a>
         </div>

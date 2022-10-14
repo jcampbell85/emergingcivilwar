@@ -30,7 +30,7 @@ if($articles->have_posts()){
         $article_thumbnail = ecw_get_thumbnail('article_image', 'article-thumbnail', $article_id);
 
         $card_args['image_url'] = $article_thumbnail['image_url'];
-        $card_args['image_arl'] = $article_thumbnail['image_alt'];
+        $card_args['image_alt'] = $article_thumbnail['image_alt'];
         $card_args['link'] = get_permalink($article_id);
         $card_args['title'] = get_the_title($article_id);
         $card_args['content'] = '';

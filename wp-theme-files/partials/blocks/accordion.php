@@ -1,6 +1,6 @@
-<?php if(get_rows('accordion_items')): ?>
+<?php if(have_rows('accordion_items')): ?>
   <div id="ecw-accordion" class="accordion">
-    <?php $i = 0; while(get_rows('accordion_items')): the_row(); ?>
+    <?php $i = 0; while(have_rows('accordion_items')): the_row(); ?>
       <div class="accordion-item">
         <h3 id="heading-<?php echo $i; ?>" class="accordion-header">
           <button class="btn-accordion collapsed"

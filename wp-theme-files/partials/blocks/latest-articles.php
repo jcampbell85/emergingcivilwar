@@ -2,21 +2,21 @@
 $num_posts = get_field('number_of_posts_to_show') ? get_field('number_of_posts_to_show') : get_option('posts_per_page');
 $layout = get_field('layout_option');
 
-$latest = new WP_Query(array(
-  'post_type' => 'posts',
+$latest_args = array(
+  'post_type' => 'post',
   'post_status' => 'publish',
   'posts_per_page' => $num_posts
-));
+);
 
 if(get_field('show_featured_articles')){
   $featured = get_field('featured_articles');
-  $latest['ignore_sticky_posts'] = true;
+  $latest_args['ignore_sticky_posts'] = true;
 
   if(is_array($featured)){
-    $latest['post__in'] = $featured;
+    $latest_args['post__in'] = $featured;
   }
   else{
-    $latest['p'] = $featured;
+    $latest_args['p'] = $featured;
   }
 }
 else{
@@ -24,18 +24,19 @@ else{
   $cat = get_field('article_category');
 
   if($author){
-    $latest['author'] = $author;
+    $latest_args['author'] = $author;
   }
   if($cat){
     if(is_array($cat)){
-      $latest['category__in'] = $cat;
+      $latest_args['category__in'] = $cat;
     }
     else{
-      $latest['cat'] = $cat;
+      $latest_args['cat'] = $cat;
     }
   }
 }
 
+$latest = new WP_Query($latest_args);
 
 if($latest->have_posts()):
   if($layout == 'slider'): ?>

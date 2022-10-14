@@ -88,6 +88,9 @@
 .search-filter{
   margin-top: 60px;
   margin-bottom: 40px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
 
   .form-select{
     display: inline-block;

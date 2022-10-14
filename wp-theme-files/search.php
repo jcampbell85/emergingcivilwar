@@ -12,18 +12,22 @@ get_header(); ?>
   <div class="container-fluid">
     <?php if(have_posts()): ?>
       <header class="article-header">
-        <?php
-          printf(
-            esc_html__('Showing results for "%s"', 'ecw'),
-            '<em>' . esc_html(get_search_query()) . '</em>';
-          );
-        ?>
-        <div class="search-page-form mx-4">
+        <h1 style="font-weight:bold; margin-bottom:40px;">  
+          <?php
+            printf(
+              esc_html__('Showing results for "%s"', 'ecw'),
+              '<em>' . esc_html(get_search_query()) . '</em>'
+            );
+          ?>
+        </h1>
+        <div class="search-page-form my-4">
           <?php get_ecw_search_form('body'); ?>
         </div>
       </header>
       <div class="article-main">
-        <?php get_template_part('partials/content', 'post_summary'); ?>
+        <?php while(have_posts()): the_post(); ?>
+          <?php get_template_part('partials/content', 'post_summary'); ?>
+        <?php endwhile; ?>
       </div>
       <?php get_template_part('partials/content', 'pagination'); ?>
     <?php else: ?>

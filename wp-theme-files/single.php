@@ -12,6 +12,9 @@
           elseif(is_singular('publication')){
             get_template_part('partials/content', 'single_publication');
           }
+          elseif(is_singular('ecw_event')){
+            get_template_part('partials/content', 'single_ecw_event');
+          }
           else{
             get_template_part('partials/content', 'single_article');
           }

@@ -107,20 +107,9 @@
   float: right;
   margin: 0px 0px 25px 25px;
 }
-.wp-block-image{
-  .alignnone>figcaption,
-  img.alignnone+figcaption,
-  .aligncenter>figcaption,
-  img.aligncenter+figcaption,
-  .alignleft>figcaption,
-  img.aligncenter+figcaption,
-  .alignright>figcaption,
-  img.alignright+figcaption{
-    margin-top: -25px;
-  }
-}
 
-.wp-caption-text{
+figcaption{
   font-size: $font-size-extra-small;
+  font-style: italic;
   text-align: center;
 }

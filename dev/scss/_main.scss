@@ -60,38 +60,13 @@ img{
   display: block;
   max-width: 100%;
   height: auto;
-
-  &+figcaption{
-    margin-top: -25px;
-  }
 }
 
 .mt-n175{
   margin-top: -175px;
 }
-
-.article-meta{
-  margin-top: 25px;
-
-  p{
-    color: $color-alt-2;
-    font-size: $font-size-extra-small;
-    margin-bottom: 0;
-
-    &.article-date{
-      font-style: italic;
-    }
-  }
-}
-
-.icon-article-nav{
-  height: 12px;
-  width: 16px;
-  fill: #000;
-}
-
-.comment-list{
-  list-style: none;
+.mt-n40{
+  margin-top: -40px;
 }
 
 .box-shadow{
@@ -102,4 +77,9 @@ img{
 }
 .text-shadow{
   text-shadow: $text-shadow;
+}
+
+#main{
+  margin-top: 40px;
+  margin-bottom: 40px;
 }

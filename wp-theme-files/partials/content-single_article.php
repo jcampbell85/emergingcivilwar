@@ -15,6 +15,7 @@
     <?php the_content(); ?>
   </div>
 
+  <hr class="mt-5" />
   <footer class="article-footer">
     <?php
       if(has_category() || has_tag()){
@@ -41,7 +42,7 @@
     ?>
   </footer>
 
-  <div class="article-navigation mt-3 d-flex justify-content-between">
+  <div class="article-navigation mt-5 d-flex justify-content-between">
     <div class="nav-previous">
       <?php
         previous_post_link(

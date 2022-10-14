@@ -8,7 +8,7 @@ $ecw_comments_count = get_comments_number();
 
 <div id="comments" class="comments-area <?php echo get_option('show_avatars') ? 'show-avatars' : ''; ?>">
   <?php if(have_comments()): ?>
-    <h2 class="comments-title">
+    <h3 class="comments-title">
       <?php 
         if($ecw_comments_count === 1){
           printf(
@@ -24,7 +24,7 @@ $ecw_comments_count = get_comments_number();
           );
         }
       ?>
-    </h2>
+    </h3>
 
     <ol class="comment-list">
       <?php
@@ -63,11 +63,25 @@ $ecw_comments_count = get_comments_number();
   <?php endif; ?>
 
   <?php
+    $comment_field = '<p class="comment-form-comment">
+                        <label for="comment" class="visually-hidden">' . esc_html__('Comment', 'ecw') . '</label>
+                        <textarea id="comment" 
+                            name="comment" 
+                            class="form-control"
+                            rows="8" 
+                            maxlength="65525" 
+                            required="" 
+                            aria-required="true"
+                            placeholder="' . esc_html__('Enter your comment here...', 'ecw') . '"></textarea>
+                      </p>';
     comment_form(
       array(
         'title_reply' => esc_html__('Please leave a comment and join the conversation!', 'ecw'),
         'title_reply_before' => '<h3 id="reply-title" class="comment-reply-title">',
-        'title_reply_after' => '</h3>'
+        'title_reply_after' => '</h3>',
+        'class_submit' => 'btn-main',
+        'format' => 'html5',
+        'comment_field' => $comment_field
       )
     );
   ?>

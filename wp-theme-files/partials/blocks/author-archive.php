@@ -30,7 +30,10 @@ if($author_posts->have_posts()){
       echo '</div>';
     }
   echo '</div>';
-  $pager_args['query'] = $author_posts;
-  get_template_part('partials/content', 'pagination', $pager_args);
+  //$pager_args['query'] = $author_posts;
+  //get_template_part('partials/content', 'pagination', $pager_args);
+  echo '<p class="my-5 text-center">';
+    echo '<a href="' . get_author_posts_url($author) . '" class="btn-main">' . esc_html__('View More', 'ecw') . '</a>';
+  echo '</p>';
 }
 wp_reset_postdata();

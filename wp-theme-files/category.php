@@ -2,7 +2,7 @@
 <main id="main">
   <div class="container-fluid">
     <?php $term = get_queried_object(); ?>
-    <h1 class="mx-4"><?php echo esc_html($term->name); ?></h1>
+    <h1 class="my-4 fw-bold"><?php echo esc_html($term->name); ?></h1>
     <div class="search-filter">
       <?php
         get_ecw_search_form('body');
@@ -38,8 +38,7 @@
             echo '</div>';
           }
         echo '</div>';
-        $pager_args['query'] = '';
-        get_template_part('partials/content', 'pagination', $pager_args);
+        get_template_part('partials/content', 'pagination');
       }
       else{
         get_template_part('partials/content', 'none'); 
