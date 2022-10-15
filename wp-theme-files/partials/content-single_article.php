@@ -45,10 +45,19 @@
   <div class="article-navigation mt-5 d-flex justify-content-between">
     <div class="nav-previous">
       <?php
+        $use_same_cat = false;
+        $same_cat = '';
+
+        if(has_term('podcast', 'category')){
+          $use_same_cat = true;
+          $same_cat = 'category';
+        }
         previous_post_link(
           '%link', 
           '<svg class="icon-article-nav"><use xlink:href="#chevron-left" /></svg> %title',
-          has_term('podcast', 'category'),
+          $use_same_cat,
+          '',
+          $same_cat
         );
       ?>
     </div>
@@ -57,7 +66,9 @@
         next_post_link(
           '%link',
           '%title <svg class="icon-article-nav"><use xlink:href="#chevron-right" /></svg>',
-          has_term('podcast', 'category')
+          $use_same_cat,
+          '',
+          $same_cat
         );
       ?>
     </div>

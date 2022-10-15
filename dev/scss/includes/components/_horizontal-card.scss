@@ -27,7 +27,8 @@
     transition: $transition-normal;
   }
 
-  &:hover{
+  &:hover,
+  &:focus{
     text-decoration: none;
     box-shadow: $box-shadow-light-hover;
 
