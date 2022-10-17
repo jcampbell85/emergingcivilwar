@@ -1,0 +1,22 @@
+.social{
+  a{
+    display: inline-block;
+    padding: 6px;
+
+    .social-icon{
+      height: 40px;
+      width: 40px;
+      fill: $color-main;
+      transition: $transition-normal;
+    }
+
+    &:hover,
+    &:focus{
+      text-decoration: none;
+
+      .social-icon{
+        fill: $color-alt-1;
+      }
+    }
+  }
+}

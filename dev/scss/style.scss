@@ -1,9 +1,10 @@
 /*!
-  Theme Name: The theme name
+  Theme Name: Emerging Civil War
+  Description: Custom made theme for emergingcivilwar.com. Designed by Kayla Newcomb, programmed by John Campbell.
   Author: Childress Agency
   Author URI: https://childressagency.com
   Version: 1.0
-  Text Domain: cai
+  Text Domain: ecw
 */
 
 /*!
@@ -15,13 +16,13 @@
 * custom variables and bootstrap
 * variable overrides
 *************************************/
-@import "fonts";
 @import "variables";
 
 /*************************************
 * bootstrap and vendor scss files
 *************************************/
 @import "includes/vendors/bootstrap";
+@import "includes/vendors/swiper-bundle.min";
 
 /*************************************
 * main scss file with global styles
@@ -32,9 +33,21 @@
 * scss partial files
 *************************************/
 /* components */
-
+@import "includes/components/buttons";
+@import "includes/components/hero";
+@import "includes/components/icon-link";
+@import "includes/components/image-card";
+@import "includes/components/articles-slider";
+@import "includes/components/explore-cards";
+@import "includes/components/icon-card";
+@import "includes/components/forms";
+@import "includes/components/social";
+@import "includes/components/accordion";
+@import "includes/components/horizontal-card";
+@import "includes/components/article";
 
 /* sections */
-
+@import "includes/header";
+@import "includes/footer";
 
 @import "wordpress";

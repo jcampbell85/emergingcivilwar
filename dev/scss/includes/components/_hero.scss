@@ -1,0 +1,46 @@
+#hero{
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  padding-top: 385px;
+  padding-bottom: 60px;
+  position: relative;
+
+  &:after{
+    content: "";
+    @extend %gradient-white-black;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+
+  &>*{
+    position: relative;
+    z-index: 5;
+  }
+}
+
+.hero-caption{
+  max-width: 725px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+  text-shadow: $text-shadow;
+
+  h1{
+    font-weight: $font-weight-bold;
+  }
+
+  p{
+    font-weight: $font-weight-bold;
+    font-size: $font-size-medium;
+  }
+
+  .btn-main{
+    box-shadow: $box-shadow-darker;
+    margin-top: 25px;
+    text-shadow: none;
+  }
+}

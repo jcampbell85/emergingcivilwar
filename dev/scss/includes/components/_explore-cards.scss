@@ -1,0 +1,79 @@
+.explore-card{
+  display: inline-block;
+  position: relative;
+  overflow: hidden; 
+  width: 100%;
+  padding: 20px;
+  margin: 5px;
+  color: #fff;
+
+  &_bg{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+  }
+
+  &:after{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: $color-alt-3;
+    opacity: .5;
+    transition: $transition-normal;
+  }
+
+  &:hover{
+    color: #fff;
+    text-decoration: none;
+
+    &:after{
+      background-color: $color-main;
+    }
+  }
+
+  &_caption{
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 5;
+
+    img{
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 10px;
+    }
+    h3,
+    h4{
+      color: #fff;
+      text-shadow: $text-shadow;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+#explore-card-1{
+  height: 600px;
+}
+#explore-card-2{
+  height: 375px;
+}
+#explore-card-3{
+  height: 375px;
+}
+#explore-card-4{
+  height: 210px;
+}
+#explore-card-5{
+  height: 210px;
+}

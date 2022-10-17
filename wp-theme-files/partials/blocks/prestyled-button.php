@@ -1,5 +1,6 @@
 <?php
   $link = get_field('button_link');
+  $is_email = get_field('email_button');
 
   if(!$link){
     $link['url'] = '#';
@@ -11,6 +12,13 @@
 
   if(!empty($block['className'])){
     $btn_class .= ' ' . $block['className'];
+  }
+
+  $email_icon = '';
+  if($is_email){
+    $email_icon = '<svg class="icon-email"><use xlink:href="#icon-email" /></svg>';
+
+    $btn_class .= ' btn-email';
   }
 
   $align = $block['align'];
@@ -54,6 +62,7 @@
               class="' . $btn_class . '"' . 
               $onclick . '
               target="' . $target . '">' . 
+            $email_icon . 
             esc_html($link['title']) . 
           '</a>';
   echo $block_close;
