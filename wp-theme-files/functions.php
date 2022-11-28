@@ -148,7 +148,7 @@ add_action('after_setup_theme', 'ecw_setup');
 function ecw_setup(){
   add_theme_support('post-thumbnails');
   //add_image_size( string $name, int $width, int $height, bool|array $crop = false )
-  add_image_size('article-thumbnail', 400, 225, false);
+  add_image_size('article-thumbnail', 400, 225, true);
   add_image_size('card-thumbnail', 300, 280, true);
 
   add_theme_support(
