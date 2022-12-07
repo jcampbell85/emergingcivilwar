@@ -45,6 +45,9 @@ jQuery(function($){
   $('#cat').on('change', function(){
     var catSlug = $(this).val();
     var newLocation = ecwInfo['homeUrl'] + '/category/' + catSlug;
+    if(catSlug == 0){
+      newLocation = ecwInfo['homeUrl'] + '/blog';
+    }
     window.location.href = newLocation;
   });
 });

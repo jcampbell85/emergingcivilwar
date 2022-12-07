@@ -5,7 +5,9 @@
     wp_dropdown_categories(array(
       'show_option_none' => esc_html__('Select Category', 'ecw'),
       'value_field' => 'slug',
-      'class' => 'cat-select form-select'
+      'class' => 'cat-select form-select',
+      'orderby' => 'name',
+      'order' => 'ASC'
     ));
   ?>
 </div>

@@ -10,7 +10,9 @@
         wp_dropdown_categories(array(
           'value_field' => 'slug',
           'class' => 'cat-select form-select',
-          'show_option_all' => esc_html__('Show All', 'ecw')
+          'show_option_all' => esc_html__('Show All', 'ecw'),
+          'orderby' => 'name',
+          'order' => 'ASC'
         ));
       ?>
     </div>

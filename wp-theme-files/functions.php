@@ -11,7 +11,7 @@ function show_template() {
 }
 
 //hide acf Custom Fields menu item (uncomment next line)
-//add_filter('acf/settings/show_admin', '__return_false');
+add_filter('acf/settings/show_admin', '__return_false');
 
 /**
  * customize the color palette
@@ -122,7 +122,9 @@ function ecw_styles(){
 
   wp_register_style(
     'ecw-css',
-    get_stylesheet_directory_uri() . '/style.css'
+    get_stylesheet_directory_uri() . '/style.css',
+    array(),
+    '1.2'
   );
 
   wp_enqueue_style('google-fonts');

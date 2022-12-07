@@ -1,4 +1,9 @@
 #articles-slider{
+  .swiper-slide{
+    height: auto;
+    padding-bottom: 40px;
+  }
+  
   .image-card{
     max-width: 400px;
     margin-bottom: 40px;
