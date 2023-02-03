@@ -30,6 +30,7 @@ $ecw_comments_count = get_comments_number();
       <?php
         wp_list_comments(
           array(
+            //'walker' => new ECW_Comment_Walker(),
             'avatar_size' => 40,
             'style' => 'ol',
             'short_ping' => true
