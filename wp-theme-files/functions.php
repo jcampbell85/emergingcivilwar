@@ -462,3 +462,8 @@ function ecw_get_thumbnail($image_type = 'article_image', $thumbnail_size = 'art
 function ecw_get_trimmed_excerpt($number_of_words, $post_id){
   return wp_trim_words(get_the_excerpt($post_id), $number_of_words);
 }
+
+// yoast seo removes reply link url and ?replytocom querystring
+//  this filter disables that "feature"
+// https://wordpress.stackexchange.com/questions/340204/yoast-makes-comment-reply-link-function-output-plain-link-to-comment-instead-of
+add_filter( 'wpseo_remove_reply_to_com', '__return_false' );
