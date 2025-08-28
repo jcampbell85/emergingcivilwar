@@ -57,6 +57,8 @@ if($latest->have_posts()):
                 $card_args['content'] = '';
                 $card_args['author'] = get_the_author();
                 $card_args['date'] = get_the_date('', $article_id);
+                $card_args['comment_count'] = get_comments_number($article_id);
+                $card_args['onclick'] = '';
 
                 get_template_part('partials/content', 'image_card', $card_args);
               ?>
@@ -92,6 +94,8 @@ if($latest->have_posts()):
             $card_args['content'] = '';
             $card_args['author'] = get_the_author();
             $card_args['date'] = get_the_date('', $article_id);
+            $card_args['comment_count'] = get_comments_number($article_id);
+            $card_args['onclick'] = $is_preview ? ' onclick="return false;"' : '';
 
             get_template_part('partials/content', 'image_card', $card_args);
           ?>

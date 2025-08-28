@@ -74,6 +74,26 @@
   }
 }
 
+.mobile-nav{
+  display: flex;
+  flex-direction: column;
+
+  &>*{
+    margin-bottom: 10px;
+  }
+}
+
+.login-logout_mobile{
+  border: none;
+  background: transparent;
+  text-align: center;
+}
+.icon-author_mobile{
+  height: 34px; 
+  width: 34px;
+  fill: $color-alt-3;
+}
+
 .search-opener_mobile{
   border: none;
   background-color: transparent;

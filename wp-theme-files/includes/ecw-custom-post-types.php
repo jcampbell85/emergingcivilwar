@@ -95,7 +95,8 @@ function ecw_create_post_types(){
       'custom-fields',
       'revisions',
       'thumbnail',
-      'page-attributes'
+      'page-attributes',
+      'author'
     ),
     'labels' => array(
       'name' => esc_html_x('Publications', 'post type name', 'ecw'),

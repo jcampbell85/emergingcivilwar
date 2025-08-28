@@ -11,7 +11,9 @@
           'value_field' => 'slug',
           'class' => 'cat-select form-select',
           'selected' => $term->slug,
-          'show_option_all' => esc_html__('Show All', 'ecw')
+          'show_option_all' => esc_html__('Show All', 'ecw'),
+          'orderby' => 'name',
+          'order' => 'ASC'
         ));
       ?>
     </div>

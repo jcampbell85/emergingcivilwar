@@ -11,7 +11,7 @@ function show_template() {
 }
 
 //hide acf Custom Fields menu item (uncomment next line)
-//add_filter('acf/settings/show_admin', '__return_false');
+add_filter('acf/settings/show_admin', '__return_false');
 
 /**
  * customize the color palette
@@ -122,7 +122,9 @@ function ecw_styles(){
 
   wp_register_style(
     'ecw-css',
-    get_stylesheet_directory_uri() . '/style.css'
+    get_stylesheet_directory_uri() . '/style.css',
+    array(),
+    '1.2'
   );
 
   wp_enqueue_style('google-fonts');
@@ -148,7 +150,7 @@ add_action('after_setup_theme', 'ecw_setup');
 function ecw_setup(){
   add_theme_support('post-thumbnails');
   //add_image_size( string $name, int $width, int $height, bool|array $crop = false )
-  add_image_size('article-thumbnail', 400, 225, false);
+  add_image_size('article-thumbnail', 400, 225, true);
   add_image_size('card-thumbnail', 300, 280, true);
 
   add_theme_support(
@@ -460,3 +462,8 @@ function ecw_get_thumbnail($image_type = 'article_image', $thumbnail_size = 'art
 function ecw_get_trimmed_excerpt($number_of_words, $post_id){
   return wp_trim_words(get_the_excerpt($post_id), $number_of_words);
 }
+
+// yoast seo removes reply link url and ?replytocom querystring
+//  this filter disables that "feature"
+// https://wordpress.stackexchange.com/questions/340204/yoast-makes-comment-reply-link-function-output-plain-link-to-comment-instead-of
+add_filter( 'wpseo_remove_reply_to_com', '__return_false' );

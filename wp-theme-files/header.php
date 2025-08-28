@@ -32,13 +32,27 @@
         </a>
 
         <div class="mobile-nav">
+          <?php if(is_user_logged_in()): ?>
+            <a href="<?php echo esc_url(wp_logout_url()); ?>" class="login-logout_mobile d-inline-block d-xl-none">
+              <svg class="icon-author_mobile">
+                <use href="#icon-author" />
+              </svg>
+            </a>
+          <?php else: ?>
+            <a href="<?php echo esc_url(wp_login_url()); ?>" class="login-logout_mobile d-inline-block d-xl-none">
+              <svg class="icon-author_mobile">
+                <use href="#icon-author" />
+              </svg>
+            </a>
+          <?php endif; ?>
+
           <button type="button" 
               class="search-opener_mobile search-opener d-inline-block d-xl-none" 
               aria-controls=#off-canvas-search-form"
               aria-expanded="false"
-              aria-label="<?php echo esc_attr__('Toggle Search Form', 'ecw'); ?>>
+              aria-label="<?php echo esc_attr__('Toggle Search Form', 'ecw'); ?>">
             <svg class="icon-search-opener_mobile">
-              <use xlink:href="#icon-search" />
+              <use href="#icon-search" />
             </svg>
           </button>
 
@@ -62,7 +76,7 @@
           <div class="offcanvas-header">
             <button type="button" class="btn-close-nav" data-bs-dismiss="offcanvas" aria-label="Close">
               <svg class="icon-close-nav">
-                <use xlink:href="#icon-close" />
+                <use href="#icon-close" />
               </svg>
             </button>
           </div>
@@ -71,21 +85,21 @@
               <?php if(is_user_logged_in()): ?>
                 <a href="<?php echo esc_url(wp_logout_url()); ?>" class="masthead-icon">
                   <svg class="icon-author">
-                    <use xlink:href="#icon-author" />
+                    <use href="#icon-author" />
                   </svg>
                   <?php echo esc_html__('Logout', 'ecw'); ?>
                 </a>
               <?php else: ?>
                 <a href="<?php echo esc_url(wp_login_url()); ?>" class="masthead-icon">
                   <svg class="icon-author">
-                    <use xlink:href="#icon-author" />
+                    <use href="#icon-author" />
                   </svg>
                   <?php echo esc_html__('Author Login', 'ecw'); ?>
                 </a>
               <?php endif; ?>
               <a href="#" class="masthead-icon search-opener ms-4">
                 <svg class="icon-search-opener">
-                  <use xlink:href="#icon-search" />
+                  <use href="#icon-search" />
                 </svg>
                 <?php echo esc_html__('Search', 'ecw'); ?>
               </a>
